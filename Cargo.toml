@@ -8,6 +8,10 @@ authors = ["Hakob Arakelyan <hakob@grundlabs.com>", "github.com/pepa65"]
 repository = "https://github.com/pepa65/clad"
 homepage = "https://clad.sh"
 
+[[bin]]
+name = "clad"
+path = "src/main.rs"
+
 [dependencies]
 # SSH
 russh = "0.66"

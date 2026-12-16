@@ -144,6 +144,7 @@ Clad auto-detects the source format, converts tasks to native Clad actions, and 
 | `clad apply --plan-file plan.json` | Apply from saved plan |
 | `clad drift` | Detect configuration drift (read-only) |
 | `clad check` | Validate config syntax and types |
+| `clad version` | Print the version (same as `clad --version`) |
 | `clad status` | Show host uptime, memory, disk, service states |
 | `clad import <path>` | Import Ansible or SaltStack configs |
 

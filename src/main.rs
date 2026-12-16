@@ -26,6 +26,14 @@ enum ImportFormat {
 }
 
 #[derive(Parser)]
+#[clap(version, about)]
+#[clap(help_template(
+  "\
+{name} {version} - {about}
+{usage-heading} {usage}
+{all-args}
+"
+))]
 #[command(name = "clad", about = "Declarative server configuration management — plan, apply, rollback")]
 struct Cli {
 	/// Path to the state file (default: clad.yml)
@@ -62,6 +70,8 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
+	/// Print the installed version
+	Version,
 	/// Show what would change without applying
 	Plan {
 		/// Save plan to a JSON file for later apply
@@ -121,6 +131,10 @@ async fn main() -> Result<()> {
 
 	// Commands that don't need config
 	match &cli.command {
+		Commands::Version => {
+			print!("{}", <Cli as clap::CommandFactory>::command().render_version());
+			return Ok(());
+		}
 		Commands::Import { path, out, format } => {
 			let vault_password = vault::get_password(cli.vault_password_file.as_deref())?;
 			let detected = format.clone().unwrap_or_else(|| detect_import_format(path));
@@ -197,7 +211,7 @@ async fn main() -> Result<()> {
 				println!("Run {} to reconcile.", "clad apply".cyan().bold());
 			}
 		}
-		Commands::Import { .. } | Commands::Login { .. } | Commands::Push { .. } => unreachable!(),
+		Commands::Version | Commands::Import { .. } | Commands::Login { .. } | Commands::Push { .. } => unreachable!(),
 	}
 
 	Ok(())
