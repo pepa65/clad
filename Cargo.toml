@@ -1,6 +1,6 @@
 [package]
 name = "clad_"
-version = "0.4.0"
+version = "0.4.1"
 edition = "2024"
 description = "Declarative server configuration management — faster than Ansible, smarter than scripts"
 license = "BUSL-1.1"

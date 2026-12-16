@@ -1,4 +1,4 @@
-# clad 0.4.0
+# clad 0.4.1
 **Declarative server configuration management — faster than Ansible, smarter than scripts**
 
 * __Plan before applying, rollback when breaking, know when drifting__
