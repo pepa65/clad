@@ -4,7 +4,7 @@
 * __Plan before applying, rollback when breaking, know when drifting__
 * Repo: https://github.com/pepa65/clad
 * Resurrection of: https://github.com/Grundlab/clad (no longer accessible)
-* Crate [clad](https://crates.io/crates/clad) was yanked
+* Crate [clad](https://crates.io/crates/clad) was yanked, this repo is published on crates.io as `clad_`
 * Website: [clad.sh](https://clad.sh)
 * Docs: [clad.sh/docs](https://clad.sh/docs)
 * License:

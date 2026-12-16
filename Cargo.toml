@@ -1,5 +1,5 @@
 [package]
-name = "clad"
+name = "clad_"
 version = "0.4.0"
 edition = "2024"
 description = "Declarative server configuration management — faster than Ansible, smarter than scripts"
