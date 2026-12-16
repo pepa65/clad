@@ -1,13 +1,21 @@
-# Clad
+# clad 0.4.0
+**Declarative server configuration management — faster than Ansible, smarter than scripts**
 
-Declarative server configuration management, written in Rust. By [Grundlabs](https://grundlabs.com).
+* __Plan before applying, rollback when breaking, know when drifting__
+* Repo: https://github.com/pepa65/clad
+* Resurrection of: https://github.com/Grundlab/clad (no longer accessible)
+* Crate [clad](https://crates.io/crates/clad) was yanked
+* Website: [clad.sh](https://clad.sh)
+* Docs: [clad.sh/docs](https://clad.sh/docs)
+* License:
+  - [Business Source License 1.1](LICENSE): Free for production use
+  - BUSL-1.1 Additional Use Grant: You may make production use of the Licensed Work, provided such use does not include offering the Licensed Work to third parties as a hosted or managed service, where the service provides users with access to any substantial set of the features or functionality of the Licensed Work.
+  - Converts to `Apache-2.0` on 2031-04-06.
+  - Only restriction: you cannot offer Clad as a hosted/managed service.
 
-**Plan before you apply. Rollback when things break. Know when servers drift.**
-
-**Website**: [clad.sh](https://clad.sh) | **Docs**: [clad.sh/docs](https://clad.sh/docs)
-
+## Examples
+`clad plan`:
 ```
-$ clad plan
 Plan: 4 change(s):
 
   Host: web-1
@@ -17,8 +25,10 @@ Plan: 4 change(s):
     Role: app
       + Write: /etc/app/config.yml
       ~ Restart: nginx
+```
 
-$ clad apply
+`clad apply`:
+```
 Applying to: web-1 (4 changes)
   [1/4] Install nginx ... changed
   [2/4] Create dir: /opt/app ... changed
@@ -26,13 +36,14 @@ Applying to: web-1 (4 changes)
   [4/4] Restart: nginx ... ok
 
 Apply complete.
+```
 
-$ clad drift
+`clad drift`:
+```
 OK No drift detected - all hosts match declared state.
 ```
 
 ## Why Clad?
-
 | | Ansible | Terraform | Clad |
 |---|---|---|---|
 | Plan before apply | `--check` (limited) | `terraform plan` | `clad plan` with saved plans |
@@ -43,23 +54,8 @@ OK No drift detected - all hosts match declared state.
 | Dependencies | Python, pip, venv | Go binary | Single binary, zero deps |
 | Import existing | N/A | `terraform import` | `clad import` (Ansible + Salt) |
 
-## Install
-
-```bash
-# From crates.io
-cargo install clad
-
-# Or download pre-built binary
-curl -fsSL https://clad.sh/install.sh | sh
-
-# Or from GitHub releases
-# https://github.com/Grundlab/clad/releases
-```
-
 ## Quick Start
-
-**1. Create a state file** (`clad.yml`):
-
+1. **Create state file** (`clad.yml`)
 ```yaml
 hosts:
   web:
@@ -90,29 +86,21 @@ roles:
           log_level: info
         owner: "deploy:deploy"
 ```
-
-**2. Preview changes:**
-
+2. **Preview changes**
 ```bash
 clad plan
 ```
-
-**3. Apply:**
-
+3. **Apply**
 ```bash
 clad apply
 ```
-
-**4. Check for drift later:**
-
+4. **Check for drift later**
 ```bash
 clad drift
 ```
 
 ## Shapes
-
 Shapes eliminate repetition. Define a pattern once, use it for every service:
-
 ```yaml
 shapes:
   rust_svc:
@@ -132,9 +120,7 @@ roles:
 Three services, three lines. Each gets a binary deploy, systemd unit, and service management.
 
 ## Import from Ansible or Salt
-
 Migrate without rewriting:
-
 ```bash
 # Ansible
 clad import ./ansible-playbooks/
@@ -150,7 +136,6 @@ clad import ./salt-states/
 Clad auto-detects the source format, converts tasks to native Clad actions, and generates a migration report listing what needs attention.
 
 ## Commands
-
 | Command | Description |
 |---------|-------------|
 | `clad plan` | Show what would change (no SSH mutations) |
@@ -163,7 +148,6 @@ Clad auto-detects the source format, converts tasks to native Clad actions, and 
 | `clad import <path>` | Import Ansible or SaltStack configs |
 
 ### Filters
-
 ```bash
 clad --host web-1 plan        # Single host
 clad --role base apply        # Single role
@@ -172,7 +156,6 @@ clad --task "nginx" drift     # By task name
 ```
 
 ## Features
-
 - **Plan/Apply** - Terraform-style workflow for server configuration
 - **Automatic rollback** - LIFO rollback on any task failure
 - **Drift detection** - Compare declared state against actual servers
@@ -190,7 +173,6 @@ clad --task "nginx" drift     # By task name
 - **Graceful shutdown** - Ctrl+C triggers rollback, not corruption
 
 ## Supported Actions
-
 | Action | Plan Check | Apply |
 |--------|-----------|-------|
 | Package install/remove | `dpkg -s` | `apt-get install/remove` |
@@ -215,7 +197,6 @@ clad --task "nginx" drift     # By task name
 | Firewall rule | `nft list` grep | `nft add rule` |
 
 ## Configuration Reference
-
 ```yaml
 # clad.yml
 
@@ -272,11 +253,3 @@ roles:
         module: command
         cmd: echo hello
 ```
-
-## License
-
-[Business Source License 1.1](LICENSE) - free for production use, converts to Apache 2.0 on April 6, 2031. The only restriction: you cannot offer Clad as a hosted/managed service.
-
-## Contributing
-
-Contributions welcome. Please open an issue before starting large changes.
