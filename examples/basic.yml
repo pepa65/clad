@@ -1,0 +1,31 @@
+# Basic Clad example — install packages, create dirs, manage services
+# Usage: clad -c examples/basic.yml plan
+
+hosts:
+  web:
+    address: "10.0.1.10"
+    user: deploy
+    roles:
+      - webserver
+
+roles:
+  webserver:
+    packages:
+      - nginx
+      - curl
+      - jq
+
+    dirs:
+      /opt/app:        { owner: "deploy:deploy" }
+      /opt/app/config: { owner: "deploy:deploy" }
+      /opt/app/logs:   { owner: "deploy:deploy" }
+
+    files:
+      /opt/app/config/app.conf:
+        content: |
+          APP_NAME=myapp
+          LOG_LEVEL=info
+        owner: "deploy:deploy"
+
+    services:
+      nginx: started
