@@ -254,3 +254,40 @@ roles:
         module: command
         cmd: echo hello
 ```
+
+## Usage
+```
+clad 0.4.1 - Declarative server configuration management — plan, apply, rollback
+Usage: clad [OPTIONS] <COMMAND>
+Commands:
+  version  Print the installed version
+  plan     Show what would change without applying
+  apply    Apply changes to hosts
+  check    Validate config file (syntax + type safety)
+  status   Show current state of a host
+  drift    Detect drift — compare declared state against actual server state
+  import   Import from Ansible or SaltStack and convert to Clad format
+  login    Authenticate CLI with clad.sh control plane
+  push     Push last apply/plan result to clad.sh audit log
+  help     Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <CONFIG>
+          Path to the state file (default: clad.yml) [default: clad.yml]
+      --dry-run
+          Only show what would change, don't apply
+      --host <HOST>
+          Limit to specific host
+      --role <ROLE>
+          Limit to specific role
+  -t, --task <TASK>
+          Limit to specific task by name
+      --tag <TAG>
+          Limit to tasks with this tag
+      --vault-password-file <VAULT_PASSWORD_FILE>
+          Path to vault password file (for ansible-vault encrypted vars)
+  -h, --help
+          Print help
+  -V, --version
+          Print version
+```
