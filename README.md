@@ -1,4 +1,4 @@
-# clad 0.4.1
+# clad 0.4.2
 **Declarative server configuration management — faster than Ansible, smarter than scripts**
 
 * __Plan before applying, rollback when breaking, know when drifting__
@@ -257,7 +257,7 @@ roles:
 
 ## Usage
 ```
-clad 0.4.1 - Declarative server configuration management — plan, apply, rollback
+clad 0.4.2 - Declarative server configuration management — plan, apply, rollback
 Usage: clad [OPTIONS] <COMMAND>
 Commands:
   version  Print the installed version
