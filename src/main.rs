@@ -28,7 +28,7 @@ enum ImportFormat {
 #[derive(Parser)]
 #[clap(version, about)]
 #[clap(help_template(
-  "\
+	"\
 {name} {version} - {about}
 {usage-heading} {usage}
 {all-args}
